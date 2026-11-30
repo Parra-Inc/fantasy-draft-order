@@ -38,6 +38,8 @@ export type LeagueIdGuide = {
   webSteps: string[];
   /** Optional override for the steps H2, to match an exact search query. */
   stepsHeading?: string;
+  /** Optional override for the finder H2, to match an exact search query. */
+  finderHeading?: string;
   appLabel: string;
   appSteps: string[];
   /** Compact version shown inline in the create-draft form. */
@@ -163,6 +165,7 @@ export const LEAGUE_ID_GUIDES: LeagueIdGuide[] = [
     draftOrderGuide: "how-to-randomize-draft-order-on-espn",
     title: "ESPN League ID: Where to Find It (2026)",
     stepsHeading: "How do I find my ESPN fantasy football league ID?",
+    finderHeading: "ESPN fantasy football league ID finder.",
     description:
       "Your ESPN league ID is the number after leagueId= in your league URL. In the ESPN Fantasy app, it is under the League tab. Exact steps for web and mobile.",
     keywords: [
