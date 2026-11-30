@@ -36,6 +36,8 @@ export type LeagueIdGuide = {
   /** Query phrasings people actually type, rendered on-page as chips. */
   searchTerms: string[];
   webSteps: string[];
+  /** Optional override for the steps H2, to match an exact search query. */
+  stepsHeading?: string;
   appLabel: string;
   appSteps: string[];
   /** Compact version shown inline in the create-draft form. */
@@ -159,7 +161,8 @@ export const LEAGUE_ID_GUIDES: LeagueIdGuide[] = [
     source: "ESPN",
     platformPage: "/espn",
     draftOrderGuide: "how-to-randomize-draft-order-on-espn",
-    title: "ESPN League ID: How to Find It on Web and App (2026)",
+    title: "ESPN League ID: Where to Find It (2026)",
+    stepsHeading: "How do I find my ESPN fantasy football league ID?",
     description:
       "Your ESPN league ID is the number after leagueId= in your league URL. In the ESPN Fantasy app, it is under the League tab. Exact steps for web and mobile.",
     keywords: [
@@ -222,6 +225,10 @@ export const LEAGUE_ID_GUIDES: LeagueIdGuide[] = [
       "Do not paste the whole query string. leagueId=1234567&seasonId=2026 is two values, and only the first one is the league ID.",
     ],
     faqs: [
+      {
+        q: "How do I find my ESPN fantasy football league ID?",
+        a: "Open your league on the web at fantasy.espn.com. Your league ID is the number after leagueId= in the address bar, for example 1234567 in fantasy.espn.com/football/league?leagueId=1234567. Stop at the next & symbol.",
+      },
       {
         q: "What is my ESPN league ID?",
         a: "It is the 6 to 8 digit number ESPN assigns your league. It appears after leagueId= in your league URL, and it is listed under the League tab in the ESPN Fantasy app.",

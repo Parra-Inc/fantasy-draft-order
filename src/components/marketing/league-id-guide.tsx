@@ -139,7 +139,7 @@ export function LeagueIdGuideView({ guide }: { guide: LeagueIdGuide }) {
 
       <section className="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-16">
         <h2 className="font-display text-chalk mb-6 text-2xl font-bold sm:text-3xl">
-          How to find your {guide.short} league ID
+          {guide.stepsHeading ?? `How to find your ${guide.short} league ID`}
         </h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <Steps
