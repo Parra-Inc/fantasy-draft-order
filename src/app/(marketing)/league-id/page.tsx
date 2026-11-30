@@ -59,13 +59,14 @@ export default function LeagueIdHubPage() {
             and the parts of the URL to leave out.
           </p>
           <p className="text-chalk/80 mx-auto mt-4 max-w-xl text-sm leading-relaxed">
-            On ESPN?{" "}
+            On ESPN? Here is where to find your{" "}
             <Link
               href="/league-id/espn"
               className="text-signal font-semibold underline underline-offset-4"
             >
-              How to find your ESPN league ID
+              ESPN league ID
             </Link>
+            .
           </p>
         </div>
       </section>
