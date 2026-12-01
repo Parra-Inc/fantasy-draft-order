@@ -69,7 +69,7 @@ const searchForAgents = new SearchForAgents({
   accountId,
   zoneId,
   domain,
-  excludePaths: ["/new{,/**}", "/punishment/new{,/**}", "/d/**", "/p/**"],
+  excludePaths: ["/new", "/punishment/new", "/d/**", "/p/**"],
 });
 export const searchForAgentsEndpoint = searchForAgents.endpoint;
 
