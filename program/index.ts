@@ -6,6 +6,7 @@ import {
   ManagedZone,
   nextApiRoutePrefixes,
   ProjectEmail,
+  SearchForAgents,
   ZoneBaseline,
 } from "@parra/cloudflare-pulumi";
 
@@ -58,6 +59,19 @@ new ZoneBaseline(domain, {
   },
   skip: { wwwRedirect: "declared by ManagedZone" },
 });
+
+// Cloudflare Search for Agents: an AI Search index of the public site served at
+// https://fantasyfootballdraftorder.com/.well-known/search. Beyond the default
+// excludes (api, admin, auth, ...), skip the create-a-draft and
+// create-a-punishment flows and the per-league draft (/d) and punishment (/p)
+// pages, which are user-generated and shared by URL, not public content.
+const searchForAgents = new SearchForAgents({
+  accountId,
+  zoneId,
+  domain,
+  excludePaths: ["/new{,/**}", "/punishment/new{,/**}", "/d/**", "/p/**"],
+});
+export const searchForAgentsEndpoint = searchForAgents.endpoint;
 
 // Inbound only: drafts are shared by URL and creatorEmail is only stored, so
 // the app sends no mail.
