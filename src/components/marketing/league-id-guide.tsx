@@ -158,7 +158,7 @@ export function LeagueIdGuideView({ guide }: { guide: LeagueIdGuide }) {
 
         <div className="mt-12">
           <h2 className="font-display text-chalk text-2xl font-bold sm:text-3xl">
-            {guide.short} league ID finder.
+            {guide.finderHeading ?? `${guide.short} league ID finder.`}
           </h2>
           {guide.source ? (
             <>

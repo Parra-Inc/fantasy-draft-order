@@ -59,14 +59,15 @@ export default function LeagueIdHubPage() {
             and the parts of the URL to leave out.
           </p>
           <p className="text-chalk/80 mx-auto mt-4 max-w-xl text-sm leading-relaxed">
-            On ESPN? Here is where to find your{" "}
+            How to find your ESPN fantasy league ID: open your league on
+            espn.com and copy the number after leagueId= in the URL. The{" "}
             <Link
               href="/league-id/espn"
               className="text-signal font-semibold underline underline-offset-4"
             >
-              ESPN league ID
-            </Link>
-            .
+              ESPN fantasy football league ID
+            </Link>{" "}
+            guide covers the app steps and private leagues.
           </p>
         </div>
       </section>
@@ -100,7 +101,7 @@ export default function LeagueIdHubPage() {
                 {g.quickHint.charAt(0).toUpperCase() + g.quickHint.slice(1)}.
               </p>
               <span className="text-signal mt-5 inline-flex items-center gap-1.5 text-sm font-semibold">
-                How to find it
+                Where to see your {g.short} league ID
                 <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
               </span>
             </Link>
