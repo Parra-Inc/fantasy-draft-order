@@ -37,15 +37,18 @@ export async function generateMetadata({ params }: Props) {
     ? `${state.loserName} finished last in ${state.leagueName} and drew their punishment live from ${state.options.length} options: ${state.chosen.label}.`
     : `${state.loserName} finished last in ${state.leagueName}. One of ${state.options.length} punishments will be drawn live, from open-source code, at the scheduled time.`;
 
-  return buildMetadata({
+  const metadata = buildMetadata({
     title: `${state.loserName} — Punishment Wheel`,
     description,
     path: `/p/${slug}`,
     image: `/p/${slug}/opengraph-image`,
-    // Same rule as drafts: nothing worth indexing exists until the result does,
-    // and indexing a countdown would put a permanently stale page in results.
-    noindex: state.status !== "COMPLETED",
   });
+  return {
+    ...metadata,
+    // User-generated share page: never indexed, at any status, but crawlers
+    // may still follow its links.
+    robots: { index: false, follow: true },
+  };
 }
 
 export default async function PunishmentPage({ params }: Props) {

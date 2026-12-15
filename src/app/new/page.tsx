@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
@@ -37,12 +38,16 @@ function parseSlug(value: string | string[] | undefined) {
   return /^[a-z0-9-]{1,64}$/.test(trimmed) ? trimmed : undefined;
 }
 
-export const metadata = buildMetadata({
-  title: "Schedule a Fantasy Football Draft Order",
-  description:
-    "Set up a fair, transparent fantasy football draft order in a minute. Pick a time, add or import your teams, and share one link. The league watches it live.",
-  path: "/new",
-});
+export const metadata: Metadata = {
+  ...buildMetadata({
+    title: "Schedule a Fantasy Football Draft Order",
+    description:
+      "Set up a fair, transparent fantasy football draft order in a minute. Pick a time, add or import your teams, and share one link. The league watches it live.",
+    path: "/new",
+  }),
+  // Utility page: keep it out of search results but let crawlers follow links.
+  robots: { index: false, follow: true },
+};
 
 export default async function NewDraftPage({
   searchParams,
