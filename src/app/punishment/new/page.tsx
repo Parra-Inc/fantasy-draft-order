@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
@@ -14,12 +15,16 @@ import { NewPunishmentForm } from "./new-punishment-form";
  */
 export const dynamic = "force-dynamic";
 
-export const metadata = buildMetadata({
-  title: "Punishment Wheel: Draw a Fantasy Last-Place Punishment",
-  description:
-    "Build a fantasy league punishment wheel. Add candidates, pick a time, share one link. The result is sealed up front and revealed live, so no one cries rigged.",
-  path: "/punishment/new",
-});
+export const metadata: Metadata = {
+  ...buildMetadata({
+    title: "Punishment Wheel: Draw a Fantasy Last-Place Punishment",
+    description:
+      "Build a fantasy league punishment wheel. Add candidates, pick a time, share one link. The result is sealed up front and revealed live, so no one cries rigged.",
+    path: "/punishment/new",
+  }),
+  // Utility page: keep it out of search results but let crawlers follow links.
+  robots: { index: false, follow: true },
+};
 
 export default async function NewPunishmentPage({
   searchParams,
