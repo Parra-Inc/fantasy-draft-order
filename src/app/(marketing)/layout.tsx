@@ -31,6 +31,7 @@ const PRODUCT_LINKS = [
   { href: "/fantasy-football-facebook-groups", label: "Facebook groups" },
   { href: "/guides", label: "Guides" },
   { href: "/league-id", label: "Find your league ID" },
+  { href: "/alternatives", label: "Alternatives" },
 ];
 
 export default function MarketingLayout({

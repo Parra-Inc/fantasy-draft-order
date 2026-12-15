@@ -1,6 +1,12 @@
 import { LANDING_PAGES } from "@/lib/seo/landing-pages";
 import { listGuides, type GuideSection } from "@/lib/seo/guides";
 import { LEAGUE_ID_GUIDES } from "@/lib/seo/league-id-guides";
+import {
+  ALTERNATIVES,
+  ALTERNATIVES_CHECKED,
+  ALTERNATIVES_PATH,
+  PICK_US_IF,
+} from "@/lib/seo/alternatives";
 import { GITHUB_URL, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/seo/metadata";
 
 // Full-content Markdown dump for LLM crawlers (ChatGPT, Claude, Perplexity,
@@ -157,6 +163,23 @@ export async function GET() {
       }
     }
   }
+
+  // Alternatives: same module the page renders.
+  lines.push("---");
+  lines.push("");
+  lines.push(`# ${SITE_NAME} alternatives`);
+  lines.push("");
+  lines.push(`URL: ${SITE_URL}${ALTERNATIVES_PATH}`);
+  lines.push("");
+  lines.push(`## Pick ${SITE_NAME} if`);
+  lines.push("");
+  for (const line of PICK_US_IF) lines.push(`- ${line}`);
+  lines.push("");
+  lines.push(`## Other draft order tools (checked ${ALTERNATIVES_CHECKED})`);
+  lines.push("");
+  for (const alt of ALTERNATIVES)
+    lines.push(`- [${alt.name}](${alt.url}). Price: ${alt.price}. Pick it if: ${alt.pickIf}`);
+  lines.push("");
 
   lines.push("---");
   lines.push("");

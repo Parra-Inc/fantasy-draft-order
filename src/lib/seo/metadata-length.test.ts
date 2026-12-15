@@ -1,6 +1,10 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import {
+  ALTERNATIVES_DESCRIPTION,
+  ALTERNATIVES_TITLE,
+} from "./alternatives";
 import { GUIDES } from "./guides";
 import { LANDING_PAGES } from "./landing-pages";
 import { LEAGUE_ID_GUIDES } from "./league-id-guides";
@@ -42,6 +46,13 @@ describe("SEO metadata length", () => {
         MAX_DESCRIPTION,
       );
     }
+  });
+
+  it("alternatives page fits", () => {
+    expect(encodedLength(ALTERNATIVES_TITLE)).toBeLessThanOrEqual(MAX_TITLE);
+    expect(encodedLength(ALTERNATIVES_DESCRIPTION)).toBeLessThanOrEqual(
+      MAX_DESCRIPTION,
+    );
   });
 
   it("literal buildMetadata titles and descriptions in src/app fit", () => {

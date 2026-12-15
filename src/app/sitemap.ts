@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { LANDING_PAGES } from "@/lib/seo/landing-pages";
 import { listGuides } from "@/lib/seo/guides";
 import { LEAGUE_ID_GUIDES } from "@/lib/seo/league-id-guides";
+import { ALTERNATIVES_CHECKED, ALTERNATIVES_PATH } from "@/lib/seo/alternatives";
 
 /**
  * Fallback date for pages that have no real modification date of their own.
@@ -91,6 +92,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date("2026-11-19"),
       changeFrequency: "weekly",
       priority: 0.8,
+    },
+    {
+      url: `${base}${ALTERNATIVES_PATH}`,
+      lastModified: new Date(ALTERNATIVES_CHECKED),
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
     ...LEAGUE_ID_GUIDES.map((g) => ({
       url: `${base}/league-id/${g.slug}`,
