@@ -1,6 +1,7 @@
 import { LANDING_PAGES } from "@/lib/seo/landing-pages";
 import { listGuides } from "@/lib/seo/guides";
 import { LEAGUE_ID_GUIDES } from "@/lib/seo/league-id-guides";
+import { ALTERNATIVES, ALTERNATIVES_PATH } from "@/lib/seo/alternatives";
 import { GITHUB_URL, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/seo/metadata";
 
 // Curated Markdown site map for LLM crawlers (ChatGPT, Claude, Perplexity,
@@ -59,6 +60,9 @@ export async function GET() {
   );
   lines.push(
     `- [Fantasy football Facebook groups](${SITE_URL}/fantasy-football-facebook-groups): Which groups are worth joining and what each one is for.`,
+  );
+  lines.push(
+    `- [Alternatives](${SITE_URL}${ALTERNATIVES_PATH}): ${ALTERNATIVES.length} other draft order tools, with the price of each and when to pick it instead.`,
   );
   lines.push("");
 
