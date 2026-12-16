@@ -5,6 +5,7 @@ import {
   AccessProtectedHost,
   ManagedZone,
   nextApiRoutePrefixes,
+  DEFAULT_FORWARDS,
   ProjectEmail,
   SearchForAgents,
   ZoneBaseline,
@@ -79,27 +80,14 @@ export const searchForAgentsEndpoint = searchForAgents.endpoint;
 // DMARC: ProjectEmail declares p=reject by default. The _dmarc TXT record
 // already exists (added in the dashboard, never in this stack), so it is
 // adopted by id instead of colliding with a create. TTL 1 (auto) matches it.
-const projectEmail = new ProjectEmail(domain, {
+new ProjectEmail(domain, {
   zoneId,
   domain,
   destination,
+  forwards: [...DEFAULT_FORWARDS, "ads"],
   dmarcTtl: 1,
   dmarcImportId: `${zoneImportId}/d331997d3f03440ae7d516dd2a787be2`,
 });
-
-// Cloudflare rules deliver to one address, so the ads-inbox Worker
-// (cloudflare-infra/apps/ads-inbox) forwards this one to both Ian and Mick.
-new cloudflare.EmailRoutingRule(
-  `${domain}-ads`,
-  {
-    zoneId,
-    name: `ads@${domain} → ads-inbox`,
-    enabled: true,
-    matchers: [{ type: "literal", field: "to", value: `ads@${domain}` }],
-    actions: [{ type: "worker", values: ["ads-inbox-production"] }],
-  },
-  { dependsOn: [projectEmail] },
-);
 
 // Search Console ownership. Adopted, not created: the TXT record already
 // exists live, so it is imported by id. Content keeps the surrounding quotes
