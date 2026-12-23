@@ -5,6 +5,7 @@ import {
   AccessProtectedHost,
   ManagedZone,
   nextApiRoutePrefixes,
+  DEFAULT_FORWARDS,
   ProjectEmail,
   SearchForAgents,
   ZoneBaseline,
@@ -83,6 +84,7 @@ new ProjectEmail(domain, {
   zoneId,
   domain,
   destination,
+  forwards: [...DEFAULT_FORWARDS, "ads"],
   dmarcTtl: 1,
   dmarcImportId: `${zoneImportId}/d331997d3f03440ae7d516dd2a787be2`,
 });
